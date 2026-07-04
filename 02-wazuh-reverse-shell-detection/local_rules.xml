@@ -1,0 +1,13 @@
+<!--
+  Wazuh manager rule: local_rules.xml
+  Detects the pty.spawn("sh") invocation used by the test payload
+  (see README.md for the payload and detection rationale).
+-->
+<group name="osquery,">
+  <rule id="100001" level="10">
+    <decoded_as>json</decoded_as>
+    <description>Potential Python reverse shell detected</description>
+    <field name="columns.cmdline">pty.spawn\(\psh</field>
+    <group>reverse_shell,</group>
+  </rule>
+</group>

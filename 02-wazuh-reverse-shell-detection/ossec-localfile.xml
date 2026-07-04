@@ -1,0 +1,8 @@
+<!--
+  Add this <localfile> block to the Wazuh agent's ossec.conf
+  to ingest osquery's JSON results log.
+-->
+<localfile>
+  <log_format>json</log_format>
+  <location>/var/log/osquery/osqueryd.results.log</location>
+</localfile>
